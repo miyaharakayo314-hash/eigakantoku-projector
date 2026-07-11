@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>作品一覧 | 映画監督になろう</title>
+  <meta name="description" content="自主映画の作品一覧。商業館ではかからない映画を、ジャンルや上映時間から探せます。">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="作品一覧 | 映画監督になろう">
+  <meta property="og:description" content="自主映画の作品一覧。商業館ではかからない映画を、ジャンルや上映時間から探せます。">
+  <meta property="og:url" content="https://eigakantoku.com/works.html">
+  <meta property="og:image" content="https://eigakantoku.com/ogp.png">
+  <meta property="og:site_name" content="映画監督になろう">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://eigakantoku.com/works.html">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700&family=Zen+Kaku+Gothic+New:wght@400;700&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-works">
+
+  <header class="site-header">
+    <a class="site-header__logo" href="index.html">映画監督になろう</a>
+    <button class="nav-toggle" aria-expanded="false" aria-label="メニューを開く" aria-controls="global-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="global-nav" id="global-nav" aria-label="グローバルナビゲーション">
+      <ul>
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="works.html" aria-current="page">作品一覧</a></li>
+        <li><a href="guide.html">投稿方法</a></li>
+        <li><a href="contact.html" class="nav-cta">作品を投稿する</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div class="container">
+        <p class="page-header__en js-reveal">Now Screening</p>
+        <h1 class="page-header__title js-reveal" data-delay="1">作品一覧</h1>
+      </div>
+    </div>
+
+    <div class="breadcrumb">
+      <div class="container">
+        <ol>
+          <li><a href="index.html">トップ</a></li>
+          <li aria-current="page">作品一覧</li>
+        </ol>
+      </div>
+    </div>
+
+    <section class="section--tight section">
+      <div class="container">
+        <p class="js-reveal" style="color: var(--color-muted); margin-bottom: 48px;">現在表示中の作品はサンプルです。あなたの作品が、この一覧の最初の一本になるかもしれません。</p>
+        <div class="works-grid js-reveal" data-delay="1">
+          <a class="film-card" href="#" onclick="return false;" aria-disabled="true">
+            <div class="film-card__poster"><img src="film-01.svg" alt="深夜バスの女（サンプル）" width="960" height="1440" loading="lazy"></div>
+            <p class="film-card__title">深夜バスの女</p>
+            <p class="film-card__meta">24 MIN — ドラマ</p>
+          </a>
+          <a class="film-card" href="#" onclick="return false;" aria-disabled="true">
+            <div class="film-card__poster"><img src="film-02.svg" alt="八月の映写技師（サンプル）" width="960" height="1440" loading="lazy"></div>
+            <p class="film-card__title">八月の映写技師</p>
+            <p class="film-card__meta">41 MIN — ヒューマン</p>
+          </a>
+          <a class="film-card" href="#" onclick="return false;" aria-disabled="true">
+            <div class="film-card__poster"><img src="film-03.svg" alt="東京コインランドリー（サンプル）" width="960" height="1440" loading="lazy"></div>
+            <p class="film-card__title">東京コインランドリー</p>
+            <p class="film-card__meta">18 MIN — コメディ</p>
+          </a>
+          <a class="film-card" href="#" onclick="return false;" aria-disabled="true">
+            <div class="film-card__poster"><img src="film-04.svg" alt="海辺のフィルム（サンプル）" width="960" height="1440" loading="lazy"></div>
+            <p class="film-card__title">海辺のフィルム</p>
+            <p class="film-card__meta">63 MIN — ロードムービー</p>
+          </a>
+          <a class="film-card" href="#" onclick="return false;" aria-disabled="true">
+            <div class="film-card__poster"><img src="film-05.svg" alt="真夜中の現像室（サンプル）" width="960" height="1440" loading="lazy"></div>
+            <p class="film-card__title">真夜中の現像室</p>
+            <p class="film-card__meta">29 MIN — サスペンス</p>
+          </a>
+          <a class="film-card" href="#" onclick="return false;" aria-disabled="true">
+            <div class="film-card__poster"><img src="film-06.svg" alt="星を数える部屋（サンプル）" width="960" height="1440" loading="lazy"></div>
+            <p class="film-card__title">星を数える部屋</p>
+            <p class="film-card__meta">35 MIN — SF</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h2 class="section-head__title js-reveal">ここに、あなたの映画を。</h2>
+        <p class="js-reveal" data-delay="1">投稿は無料。作品ページがあなたの映画の劇場になります。</p>
+        <a class="button js-reveal" data-delay="2" href="contact.html">作品を投稿する</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="site-footer__nav" aria-label="フッターナビゲーション">
+        <ul>
+          <li><a href="works.html">作品一覧</a></li>
+          <li><a href="guide.html">投稿方法</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </nav>
+      <p><small>&copy; 2026 映画監督になろう</small></p>
+    </div>
+  </footer>
+
+  <button class="motion-stop">アニメーションを停止する</button>
+  <script src="main.js" defer></script>
+</body>
+</html>
