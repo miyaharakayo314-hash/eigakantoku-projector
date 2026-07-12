@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initMotionStop();
   initChars();
   initDust();
+  initLeader();
 });
 
 /* ---- スクロールリビール ---- */
@@ -151,7 +152,7 @@ function initDust() {
   const ctx = canvas.getContext("2d");
   let w, h, dpr, particles, raf;
 
-  const COUNT = window.matchMedia("(max-width: 767px)").matches ? 26 : 46;
+  const COUNT = window.matchMedia("(max-width: 767px)").matches ? 44 : 80;
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -210,4 +211,58 @@ function initDust() {
     }
   });
   io.observe(canvas);
+}
+
+/* ---- カウントダウンリーダー(v1.1): セッション初回のみ3・2・1 → ランプ暖機 ---- */
+function initLeader() {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+
+  // グレイン層(常設・CSS側でmotion-off時は非表示)
+  const grain = document.createElement("div");
+  grain.className = "hero__grain";
+  grain.setAttribute("aria-hidden", "true");
+  hero.appendChild(grain);
+
+  if (document.documentElement.classList.contains("is-motion-off")) return;
+  let shown = false;
+  try { shown = sessionStorage.getItem("leader-shown") === "1"; } catch (e) {}
+  if (shown) return;
+  try { sessionStorage.setItem("leader-shown", "1"); } catch (e) {}
+
+  hero.classList.add("is-warming");
+
+  const leader = document.createElement("div");
+  leader.className = "leader";
+  leader.setAttribute("aria-hidden", "true");
+  leader.innerHTML =
+    '<div class="leader__cross-h"></div><div class="leader__cross-v"></div>' +
+    '<div class="leader__frame"><span class="leader__num">3</span></div>' +
+    '<p class="leader__hint">TAP TO SKIP</p>';
+  document.body.appendChild(leader);
+  const num = leader.querySelector(".leader__num");
+
+  let finished = false;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    leader.classList.add("is-done");
+    hero.classList.remove("is-warming");
+    hero.classList.add("is-on");
+    setTimeout(() => leader.remove(), 600);
+  };
+
+  let n = 3;
+  const timer = setInterval(() => {
+    n -= 1;
+    if (n >= 1) {
+      num.textContent = String(n);
+    } else {
+      clearInterval(timer);
+      finish();
+    }
+  }, 550);
+
+  leader.addEventListener("click", () => { clearInterval(timer); finish(); });
+  setTimeout(finish, 4000); // 開かない事故の保険(削除禁止)
 }

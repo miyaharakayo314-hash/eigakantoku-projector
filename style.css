@@ -503,3 +503,79 @@ html.is-motion-off *[class] {
 }
 html.is-motion-off .js-reveal { opacity: 1; transform: none; }
 html.is-motion-off .hero__dust { display: none; }
+
+/* ---------- 7. ヒーロー演出強化(v1.1) ---------- */
+/* カウントダウンリーダー(JSが生成。セッション初回のみ) */
+.leader {
+  position: fixed; inset: 0; z-index: var(--z-modal);
+  background: #050403;
+  display: grid; place-content: center;
+  transition: opacity 0.5s var(--ease-out);
+  cursor: pointer;
+}
+.leader.is-done { opacity: 0; pointer-events: none; }
+.leader__frame {
+  position: relative;
+  width: min(64vw, 300px); aspect-ratio: 1;
+  display: grid; place-content: center;
+  border: 1.5px solid rgba(239, 231, 215, 0.4);
+  border-radius: 50%;
+}
+.leader__frame::before {
+  content: "";
+  position: absolute; inset: 14px;
+  border: 1px solid rgba(239, 231, 215, 0.22);
+  border-radius: 50%;
+}
+.leader__frame::after {
+  content: "";
+  position: absolute; left: 50%; top: 50%;
+  width: 1px; height: 50%;
+  background: rgba(239, 231, 215, 0.45);
+  transform-origin: top center;
+  animation: leaderSweep 0.6s linear infinite;
+}
+.leader__cross-h, .leader__cross-v {
+  position: absolute; background: rgba(239, 231, 215, 0.16);
+}
+.leader__cross-h { left: -12vw; right: -12vw; top: 50%; height: 1px; }
+.leader__cross-v { top: -12vh; bottom: -12vh; left: 50%; width: 1px; }
+.leader__num {
+  font-family: var(--font-mono);
+  font-size: clamp(90px, 24vw, 150px);
+  color: var(--color-text);
+  line-height: 1;
+}
+.leader__hint {
+  position: absolute; bottom: 32px; left: 0; right: 0;
+  text-align: center;
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.3em; color: var(--color-muted);
+}
+@keyframes leaderSweep { to { transform: rotate(360deg); } }
+
+/* ランプ暖機: リーダー明けに光が立ち上がる */
+.hero.is-warming .hero__beam { opacity: 0.04; animation: none; }
+.hero.is-on .hero__beam {
+  animation: beamWarm 1.6s var(--ease-out), beamFlicker 7s 1.6s infinite;
+}
+@keyframes beamWarm {
+  from { opacity: 0.04; }
+  60% { opacity: 1.15; }
+  to { opacity: 1; }
+}
+
+/* フィルムグレイン */
+.hero__grain {
+  position: absolute; inset: -20px; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.055;
+  animation: grainJitter 0.5s steps(3) infinite;
+}
+@keyframes grainJitter {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(-8px, 6px); }
+  66% { transform: translate(6px, -8px); }
+  100% { transform: translate(0, 0); }
+}
+html.is-motion-off .hero__grain, html.is-motion-off .leader { display: none; }
